@@ -1,0 +1,432 @@
+{
+  "info": {
+    "_postman_id": "b0d1a64c-f2d8-472f-8f1f-4187950ee7e3",
+    "name": "User Management API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60360150",
+    "_collection_link": "https://go.postman.co/collection/60360150-b0d1a64c-f2d8-472f-8f1f-4187950ee7e3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Test 1: Check status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Check response time",
+              "pm.test(\"Response time is less than 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "// Test 3: Check response is an array",
+              "pm.test(\"Response body is an array\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "});",
+              "",
+              "// Test 4: Check users are returned",
+              "pm.test(\"Users are returned\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.length).to.be.above(0);",
+              "});",
+              "",
+              "// Test 5: Check first user has required fields",
+              "pm.test(\"First user has required fields\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response[0]).to.have.property(\"id\");",
+              "    pm.expect(response[0]).to.have.property(\"name\");",
+              "    pm.expect(response[0]).to.have.property(\"email\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Test 1: Check status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Check user ID",
+              "pm.test(\"User ID is 1\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "// Test 3: Check user name",
+              "pm.test(\"User name is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.name).to.eql(\"Leanne Graham\");",
+              "});",
+              "",
+              "// Test 4: Check email exists",
+              "pm.test(\"User email is available\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.email).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Test 1: Check status code",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Test 2: Check user name",
+              "pm.test(\"User name is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.name).to.eql(\"Nushrath Jameel\");",
+              "});",
+              "",
+              "// Test 3: Check username",
+              "pm.test(\"Username is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.username).to.eql(\"nushrath\");",
+              "});",
+              "",
+              "// Test 4: Check email",
+              "pm.test(\"Email is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.email).to.eql(\"nushrath@example.com\");",
+              "});",
+              "",
+              "// Test 5: Check ID exists",
+              "pm.test(\"User ID is generated\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.be.a(\"number\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Nushrath Jameel\",\n    \"username\": \"nushrath\",\n    \"email\": \"nushrath@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Test 1: Check status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Check updated user name",
+              "pm.test(\"Updated user name is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.name).to.eql(\"Nushrath Updated\");",
+              "});",
+              "",
+              "// Test 3: Check updated username",
+              "pm.test(\"Updated username is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.username).to.eql(\"nushrath_updated\");",
+              "});",
+              "",
+              "// Test 4: Check updated email",
+              "pm.test(\"Updated email is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.email).to.eql(\"nushrath.updated@example.com\");",
+              "});",
+              "",
+              "// Test 5: Check user ID",
+              "pm.test(\"User ID is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"name\": \"Nushrath Updated\",\n  \"username\": \"nushrath_updated\",\n  \"email\": \"nushrath.updated@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Test 1: Check status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Check updated name",
+              "pm.test(\"Updated name is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.name).to.eql(\"Nushrath PATCH Updated\");",
+              "});",
+              "",
+              "// Test 3: Check user ID",
+              "pm.test(\"User ID is correct\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "// Test 4: Check response is a JSON object",
+              "pm.test(\"Response is a JSON object\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "});",
+              "",
+              "// Test 5: Check name is not empty",
+              "pm.test(\"Updated name is not empty\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.name).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nushrath PATCH Updated\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Test 1: Check status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Check response is a JSON object",
+              "pm.test(\"Response is a JSON object\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "});",
+              "",
+              "// Test 3: Check response body is empty",
+              "pm.test(\"Response body is empty\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"{}\");",
+              "});",
+              "",
+              "// Test 4: Check response time",
+              "pm.test(\"Response time is below 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Non-Existing User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Test 1: Check 404 status code",
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "// Test 2: Check response body is empty",
+              "pm.test(\"Response body is empty\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"{}\");",
+              "});",
+              "",
+              "// Test 3: Check response time",
+              "pm.test(\"Response time is below 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/999",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
